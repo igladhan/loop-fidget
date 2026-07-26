@@ -58,7 +58,7 @@ jobs:
             Loop-iOS-Simulator.zip
 
       - name: Upload iOS artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: loop-ios-simulator
           path: Loop-iOS-Simulator.zip
