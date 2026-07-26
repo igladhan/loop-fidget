@@ -42,8 +42,8 @@ jobs:
       - name: Build the simulator app
         run: |
           xcodebuild \
-            -workspace ios/Loop.xcworkspace \
-            -scheme Loop \
+            -workspace ios/loopfidget.xcworkspace \
+            -scheme loopfidget \
             -configuration Release \
             -sdk iphonesimulator \
             -destination 'generic/platform=iOS Simulator' \
@@ -54,13 +54,13 @@ jobs:
       - name: Package the app
         run: |
           ditto -c -k --sequesterRsrc --keepParent \
-            build/Build/Products/Release-iphonesimulator/Loop.app \
-            Loop-iOS-Simulator.zip
+            build/Build/Products/Release-iphonesimulator/loopfidget.app \
+            loopfidget-iOS-Simulator.zip
 
       - name: Upload iOS artifact
         uses: actions/upload-artifact@v6
         with:
-          name: loop-ios-simulator
-          path: Loop-iOS-Simulator.zip
+          name: loopfidget-ios-simulator
+          path: loopfidget-iOS-Simulator.zip
           if-no-files-found: error
           retention-days: 14

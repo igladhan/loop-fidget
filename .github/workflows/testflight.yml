@@ -10,7 +10,7 @@ on:
       what_to_test:
         description: Notes shown to TestFlight testers
         required: false
-        default: Spin, flick, and press the Loop fidget. Check motion, sound, and haptics.
+        default: Spin, flick, and press loopfidget. Check motion, sound, and haptics.
         type: string
 
 permissions:
@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   build-and-submit:
-    name: Build and submit Loop
+    name: Build and submit loopfidget
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:

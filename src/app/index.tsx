@@ -206,7 +206,7 @@ export default function FidgetScreen() {
       <SafeAreaView style={styles.safeArea}>
         <View style={styles.header}>
           <View style={styles.wordmarkRow}>
-            <Text style={styles.wordmark}>LOOP</Text>
+            <Text style={styles.wordmark}>LOOPFIDGET</Text>
             <View style={styles.brandDot} />
           </View>
 

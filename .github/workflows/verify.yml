@@ -1,4 +1,4 @@
-name: Verify Loop
+name: Verify loopfidget
 
 on:
   push:
