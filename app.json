@@ -2,6 +2,7 @@
   "expo": {
     "name": "Loop",
     "slug": "loop-fidget",
+    "owner": "ilhnks",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -42,6 +43,11 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "01878ecf-ce80-45de-bf3c-c9d0ddf8e3d6"
+      }
     }
   }
 }
