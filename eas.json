@@ -6,6 +6,7 @@
   "build": {
     "production": {
       "distribution": "store",
+      "credentialsSource": "local",
       "autoIncrement": true
     }
   },
