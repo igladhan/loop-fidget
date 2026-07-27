@@ -3,10 +3,6 @@ name: Ship to TestFlight
 on:
   workflow_dispatch:
     inputs:
-      asc_app_id:
-        description: Numeric Apple ID from App Store Connect (App Information)
-        required: true
-        type: string
       what_to_test:
         description: Notes shown to TestFlight testers
         required: false
@@ -26,7 +22,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
-      ASC_APP_ID: ${{ inputs.asc_app_id }}
       EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
       WHAT_TO_TEST: ${{ inputs.what_to_test }}
 
@@ -47,31 +42,6 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-
-      - name: Configure the App Store Connect app
-        shell: bash
-        run: |
-          node <<'NODE'
-          const fs = require('node:fs');
-
-          const appId = process.env.ASC_APP_ID?.trim();
-          if (!/^\d+$/.test(appId ?? '')) {
-            throw new Error('asc_app_id must be the numeric Apple ID shown in App Store Connect.');
-          }
-
-          const eas = JSON.parse(fs.readFileSync('eas.json', 'utf8'));
-          eas.submit = {
-            ...(eas.submit ?? {}),
-            production: {
-              ...(eas.submit?.production ?? {}),
-              ios: {
-                ...(eas.submit?.production?.ios ?? {}),
-                ascAppId: appId,
-              },
-            },
-          };
-          fs.writeFileSync('eas.json', `${JSON.stringify(eas, null, 2)}\n`);
-          NODE
 
       - name: Build and upload to TestFlight
         run: >-
