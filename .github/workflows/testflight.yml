@@ -2,12 +2,6 @@ name: Ship to TestFlight
 
 on:
   workflow_dispatch:
-    inputs:
-      what_to_test:
-        description: Notes shown to TestFlight testers
-        required: false
-        default: Spin, flick, and press loopfidget. Check motion, sound, and haptics.
-        type: string
 
 permissions:
   contents: read
@@ -23,7 +17,6 @@ jobs:
     timeout-minutes: 120
     env:
       EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
-      WHAT_TO_TEST: ${{ inputs.what_to_test }}
 
     steps:
       - name: Check out repository
@@ -52,7 +45,6 @@ jobs:
           --freeze-credentials
           --non-interactive
           --wait
-          --what-to-test "$WHAT_TO_TEST"
 
       - name: Add Expo dashboard link
         if: always()
